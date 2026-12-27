@@ -1,0 +1,30 @@
+{
+	"node": "@mailmanapi/n8n-nodes-mailmanapi.mailmanApi",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://mailmanapi.com/account"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://mailmanapi.com/developers"
+			}
+		]
+	},
+	"alias": [
+		"Certified Mail",
+		"Certified Letter",
+		"Letter",
+		"Send Letter",
+		"Postal Mail",
+		"USPS",
+		"Print and Mail",
+		"Mailing",
+		"Return Receipt",
+		"Notice"
+	]
+}
