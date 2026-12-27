@@ -6,7 +6,7 @@ By default, Create makes a free draft. Open its private `approval_url` to check 
 
 ## Install
 
-On a self-hosted instance that allows community packages, open **Settings → Community nodes → Install**, enter `@mailmanapi/n8n-nodes-mailmanapi`, review the prompt and install. Then search for **Certified Mail** in the nodes panel.
+On your own n8n server, open **Settings → Community nodes → Install**, enter `@mailmanapi/n8n-nodes-mailmanapi`, confirm and install. If there is no **Install** button, start n8n with `N8N_UNVERIFIED_PACKAGES_ENABLED=true` first: since version 3, n8n shows it only then. After that, search for **Certified Mail** in the nodes panel.
 
 For a local checkout, run `npm ci` and `npm run dev` in the package folder.
 
