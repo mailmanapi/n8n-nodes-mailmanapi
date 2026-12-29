@@ -1,0 +1,765 @@
+{
+  "name": "Send a late payment notice by USPS Certified Mail and track the signature",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Send a late payment notice by USPS Certified Mail and track the signature\n\n### How it works\nFor small businesses with an invoice nobody pays. Somebody in the office fills in a short form: who owes, where they live or work, which invoice, how much. The workflow writes the notice and makes a free draft of a Certified letter. The form then opens the letter's own page, where you read every page, see the price and pay. **Nothing is printed or mailed before that.**\n\nEvery morning the second part looks up the letters that are still on their way and keeps the tracking number and the signed return receipt (a PDF) in a data table, so you can show later that the notice arrived.\n\n### Setup\n1. Install the verified node **Mailman API Certified Mail** (`@mailmanapi/n8n-nodes-mailmanapi`, tested with 0.1.1): press **+**, search for \"certified mail\", then **Install node**.\n2. Make a key at mailmanapi.com/account/keys and choose it in both blue mail steps. Start with a test key: it is free and mails nothing.\n3. Open **Your details** and put in your own name, address and phone. The wording is in **Make the letter**.\n4. Fill in the form once, look at the draft, then publish the workflow.\n\nU.S. addresses only. The data table is made for you on the first run. The links in it are private.\n\n### Customization\nTake the invoice from your billing app instead of the form, or add an email step after **Save tracking and receipt**.",
+        "height": 760,
+        "width": 460
+      },
+      "id": "2a4726be-8cd3-59d7-99b0-608a811c42ae",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## From an unpaid invoice to a letter you approve\nA wrong address stops here and the form says what to fix. A second try makes a second draft. Drafts are free.",
+        "height": 560,
+        "width": 1500,
+        "color": 7
+      },
+      "id": "57bb271a-55e4-589e-a8ef-efe16dca71a8",
+      "name": "Part 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Every morning: where is it, and who signed?\nLetters that are signed for, canceled or returned are not asked for again.",
+        "height": 340,
+        "width": 1500,
+        "color": 7
+      },
+      "id": "e250f5b2-8e5b-5eb2-a3eb-70e9003ce20c",
+      "name": "Part 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Late payment notice",
+        "formDescription": "We write the letter from this. You read it and pay on the next page. Nothing is mailed before that.",
+        "responseMode": "lastNode",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Customer or company",
+              "fieldName": "customer",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "Dana Reyes"
+            },
+            {
+              "fieldLabel": "Street address",
+              "fieldName": "street",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "700 Poplar St"
+            },
+            {
+              "fieldLabel": "Apartment or suite",
+              "fieldName": "unit",
+              "fieldType": "text",
+              "requiredField": false,
+              "placeholder": "Leave empty if there is none"
+            },
+            {
+              "fieldLabel": "City",
+              "fieldName": "city",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "Macon"
+            },
+            {
+              "fieldLabel": "State, two letters",
+              "fieldName": "state",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "GA"
+            },
+            {
+              "fieldLabel": "ZIP code",
+              "fieldName": "zip",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "31201"
+            },
+            {
+              "fieldLabel": "Invoice number",
+              "fieldName": "invoice",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "241"
+            },
+            {
+              "fieldLabel": "Amount due in dollars",
+              "fieldName": "amount",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "480.00"
+            },
+            {
+              "fieldLabel": "It was due on",
+              "fieldName": "due",
+              "fieldType": "date",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Write the letter",
+          "appendAttribution": false
+        }
+      },
+      "id": "54f98478-5ad5-589a-8a9e-9ab852b3a612",
+      "name": "Unpaid invoice",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        120
+      ],
+      "webhookId": "0223e75e-4d24-5b5d-baae-31cd95524646"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "includeOtherFields": false,
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c34d2496-50b9-51dc-9c68-ac5a06dfb34f",
+              "name": "name",
+              "type": "string",
+              "value": "Your Business LLC"
+            },
+            {
+              "id": "b90f76bb-c721-51c5-bf41-d662521cc7f4",
+              "name": "street",
+              "type": "string",
+              "value": "1 Main St"
+            },
+            {
+              "id": "9c78ce5e-ee54-5553-8243-d3e6e4c49332",
+              "name": "city",
+              "type": "string",
+              "value": "Boston"
+            },
+            {
+              "id": "ee6ab95c-16f6-56c8-86b9-f00d97b82086",
+              "name": "state",
+              "type": "string",
+              "value": "MA"
+            },
+            {
+              "id": "31517ffa-1b23-502b-ae09-1e8df19354be",
+              "name": "zip",
+              "type": "string",
+              "value": "02108"
+            },
+            {
+              "id": "ccf0b992-75ad-5cb9-939f-ae018cfb0723",
+              "name": "phone",
+              "type": "string",
+              "value": "(555) 010-0100"
+            }
+          ]
+        }
+      },
+      "id": "514e6935-2429-5740-a4f1-98b6cec2bd8c",
+      "name": "Your details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "letter",
+        "operation": "create",
+        "service": "certified_err",
+        "source": "text",
+        "text": "=Dear {{ $('Unpaid invoice').item.json.customer }},\n\nInvoice {{ $('Unpaid invoice').item.json.invoice }} for ${{ $('Unpaid invoice').item.json.amount.replace(\"$\", \"\").trim() }} was due on {{ DateTime.fromISO($('Unpaid invoice').item.json.due).toFormat(\"MMMM d, yyyy\") }}. We have not received your payment.\n\nPlease pay within 10 days of the date of this letter. If you have already paid, or if something about this invoice is wrong, call us at {{ $json.phone }}.\n\nSincerely,\n{{ $json.name }}",
+        "recipientName": "={{ $('Unpaid invoice').item.json.customer }}",
+        "recipientLine1": "={{ $('Unpaid invoice').item.json.street }}",
+        "recipientLine2": "={{ $('Unpaid invoice').item.json.unit || '' }}",
+        "recipientCity": "={{ $('Unpaid invoice').item.json.city }}",
+        "recipientState": "={{ $('Unpaid invoice').item.json.state.trim().toUpperCase() }}",
+        "recipientZip": "={{ $('Unpaid invoice').item.json.zip }}",
+        "senderName": "={{ $json.name }}",
+        "senderLine1": "={{ $json.street }}",
+        "senderCity": "={{ $json.city }}",
+        "senderState": "={{ $json.state }}",
+        "senderZip": "={{ $json.zip }}",
+        "send": false,
+        "simplify": true
+      },
+      "id": "cc5756b4-830c-5064-b3e1-0780506ab4d5",
+      "name": "Make the letter",
+      "type": "@mailmanapi/n8n-nodes-mailmanapi.mailmanApi",
+      "typeVersion": 1,
+      "position": [
+        440,
+        120
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "caef95a1-da27-59c8-b4b4-8426b79053f0",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b3e79a30-ea0a-5bbd-b084-baa2e5d51790",
+      "name": "Was it made?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Certified letters",
+        "columns": {
+          "column": [
+            {
+              "name": "letter_id",
+              "type": "string"
+            },
+            {
+              "name": "invoice",
+              "type": "string"
+            },
+            {
+              "name": "customer",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "string"
+            },
+            {
+              "name": "tracking_number",
+              "type": "string"
+            },
+            {
+              "name": "receipt_url",
+              "type": "string"
+            },
+            {
+              "name": "approval_url",
+              "type": "string"
+            },
+            {
+              "name": "done",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "641b4307-0070-5dc2-9d57-7dcb58967e7b",
+      "name": "Make the table once",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        860,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Certified letters"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "letter_id": "={{ $('Make the letter').item.json.id }}",
+            "invoice": "={{ $('Unpaid invoice').item.json.invoice }}",
+            "customer": "={{ $('Unpaid invoice').item.json.customer }}",
+            "state": "={{ $('Make the letter').item.json.state }}",
+            "approval_url": "={{ $('Make the letter').item.json.approval_url }}",
+            "done": false
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "letter_id",
+              "displayName": "letter_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "invoice",
+              "displayName": "invoice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "tracking_number",
+              "displayName": "tracking_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "receipt_url",
+              "displayName": "receipt_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "approval_url",
+              "displayName": "approval_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "done",
+              "displayName": "done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "51a56c03-72b6-568d-b9f0-3c4441345145",
+      "name": "Remember the letter",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "redirect",
+        "redirectUrl": "={{ $('Make the letter').item.json.approval_url }}"
+      },
+      "id": "865d8d4c-fbfe-5aba-84ab-caa8ba7db180",
+      "name": "Open the letter to read and pay",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1260,
+        40
+      ],
+      "webhookId": "291f8269-0234-52ff-8101-420a4eeaf702"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "The letter was not made",
+        "completionMessage": "={{ $json.error?.message || $json.error }}\n\nGo back, change it and send the form again.",
+        "options": {}
+      },
+      "id": "3884d4a1-af77-54a4-bfc6-1407126a8489",
+      "name": "Say what to fix",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        860,
+        260
+      ],
+      "webhookId": "134df6c6-346c-5e66-8a57-f2be9b504a3e"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "fbe049e4-0d0b-5353-934b-7cc18e71a4e5",
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Certified letters"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "done",
+              "condition": "isFalse"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "099c83f1-a140-5117-9cec-7c00c48b4a90",
+      "name": "Letters still on their way",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "letter",
+        "operation": "get",
+        "letterId": "={{ $json.letter_id }}",
+        "simplify": true
+      },
+      "id": "65591c0b-4efa-5418-afcd-e29d112afdc8",
+      "name": "Look up the letter",
+      "type": "@mailmanapi/n8n-nodes-mailmanapi.mailmanApi",
+      "typeVersion": 1,
+      "position": [
+        440,
+        620
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Certified letters"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "letter_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id || 'none' }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state": "={{ $json.state }}",
+            "tracking_number": "={{ $json.tracking_number || '' }}",
+            "receipt_url": "={{ $json.receipt_url || '' }}",
+            "done": "={{ !!$json.receipt_url || ['canceled', 'failed', 'returned'].includes($json.state) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "letter_id",
+              "displayName": "letter_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "invoice",
+              "displayName": "invoice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "tracking_number",
+              "displayName": "tracking_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "receipt_url",
+              "displayName": "receipt_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approval_url",
+              "displayName": "approval_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "done",
+              "displayName": "done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "cfcd1fde-4830-575c-a602-c7c3aca730c3",
+      "name": "Save tracking and receipt",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        620
+      ]
+    }
+  ],
+  "connections": {
+    "Unpaid invoice": {
+      "main": [
+        [
+          {
+            "node": "Your details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your details": {
+      "main": [
+        [
+          {
+            "node": "Make the letter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the letter": {
+      "main": [
+        [
+          {
+            "node": "Was it made?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was it made?": {
+      "main": [
+        [
+          {
+            "node": "Make the table once",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say what to fix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the table once": {
+      "main": [
+        [
+          {
+            "node": "Remember the letter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remember the letter": {
+      "main": [
+        [
+          {
+            "node": "Open the letter to read and pay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "Letters still on their way",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Letters still on their way": {
+      "main": [
+        [
+          {
+            "node": "Look up the letter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up the letter": {
+      "main": [
+        [
+          {
+            "node": "Save tracking and receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

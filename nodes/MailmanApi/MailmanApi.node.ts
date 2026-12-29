@@ -165,12 +165,15 @@ export class MailmanApi implements INodeType {
 				}
 				results.push({ json, pairedItem: { item: i } });
 			} catch (error) {
-				if (!this.continueOnFail())
-					throw new NodeOperationError(this.getNode(), error.message, {
-						itemIndex: i,
-						description: error.description,
-					});
+				const problem = new NodeOperationError(this.getNode(), error.message, {
+					itemIndex: i,
+					description: error.description,
+				});
+				if (!this.continueOnFail()) throw problem;
 				results.push({
+					// n8n sends an item to the error output by this: a description beside the error alone kept it on the success output.
+					// On the regular output n8n would drop the description for it.
+					...(this.getNode().onError === 'continueErrorOutput' ? { error: problem } : {}),
 					json: {
 						error: error.message,
 						...(error.description ? { description: error.description } : {}),
