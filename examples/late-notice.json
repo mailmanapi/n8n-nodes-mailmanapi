@@ -4,7 +4,7 @@
     {
       "parameters": {
         "content": "## Send a late payment notice by USPS Certified Mail and track the signature\n\n### How it works\nFor small businesses with an invoice nobody pays. Somebody in the office fills in a short form: who owes, where they live or work, which invoice, how much. The workflow writes the notice and makes a free draft of a Certified letter. The form then opens the letter's own page, where you read every page, see the price and pay. **Nothing is printed or mailed before that.**\n\nEvery morning the second part looks up the letters that are still on their way and keeps the tracking number and the signed return receipt (a PDF) in a data table, so you can show later that the notice arrived.\n\n### Setup\n1. Install the verified node **Mailman API Certified Mail** (`@mailmanapi/n8n-nodes-mailmanapi`, tested with 0.1.1): press **+**, search for \"certified mail\", then **Install node**.\n2. Make a key at mailmanapi.com/account/keys and choose it in both blue mail steps. Start with a test key: it is free and mails nothing.\n3. Open **Your details** and put in your own name, address and phone. The wording is in **Make the letter**.\n4. Fill in the form once, look at the draft, then publish the workflow.\n\nU.S. addresses only. The data table is made for you on the first run. The links in it are private.\n\n### Customization\nTake the invoice from your billing app instead of the form, or add an email step after **Save tracking and receipt**.",
-        "height": 760,
+        "height": 940,
         "width": 460
       },
       "id": "2a4726be-8cd3-59d7-99b0-608a811c42ae",
