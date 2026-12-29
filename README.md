@@ -6,7 +6,7 @@ By default, Create makes a free draft. Open its private `approval_url` to check 
 
 ## Install
 
-On your own n8n server, open **Settings → Community nodes → Install**, enter `@mailmanapi/n8n-nodes-mailmanapi`, confirm and install. If there is no **Install** button, start n8n with `N8N_UNVERIFIED_PACKAGES_ENABLED=true` first: since version 3, n8n shows it only then. After that, search for **Certified Mail** in the nodes panel.
+In a workflow, press **+**, search for **certified mail**, choose **Mailman API Certified Mail** and press **Install node**. An owner or admin does this once. It works in n8n's cloud and on your own server.
 
 For a local checkout, run `npm ci` and `npm run dev` in the package folder.
 

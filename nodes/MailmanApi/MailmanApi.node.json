@@ -16,15 +16,17 @@
 		]
 	},
 	"alias": [
+		"USPS",
 		"Certified Mail",
 		"Certified Letter",
-		"Letter",
 		"Send Letter",
 		"Postal Mail",
-		"USPS",
+		"Physical Mail",
+		"Direct Mail",
 		"Print and Mail",
-		"Mailing",
 		"Return Receipt",
-		"Notice"
+		"Proof of Delivery",
+		"Notice",
+		"Post Office"
 	]
 }

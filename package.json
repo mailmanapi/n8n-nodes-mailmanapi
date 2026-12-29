@@ -1,6 +1,6 @@
 {
   "name": "@mailmanapi/n8n-nodes-mailmanapi",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Send USPS Certified Mail from n8n with the signed return receipt, and regular letters too. Get a price, review a free draft and track delivery with Mailman API.",
   "license": "MIT",
   "homepage": "https://mailmanapi.com",
