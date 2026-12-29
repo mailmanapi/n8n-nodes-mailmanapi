@@ -42,7 +42,11 @@ Connect Create to Get and set **Letter ID** to `{{ $json.id }}`. This is the ret
 
 Turn **Simplify** off for the full letter response. As an AI tool, choose **Simplified**, **Raw** or **Selected Fields**. Keep immediate mailing off if a person should review each letter.
 
-## Example workflow
+## Example workflows
+
+**An unpaid invoice.** A form asks who owes what, the notice writes itself, and the form opens the letter to read and pay. Every morning the tracking number and the signed return receipt go into an n8n data table. Import [late-notice.json](https://github.com/mailmanapi/n8n-nodes-mailmanapi/blob/main/examples/late-notice.json). It needs no other account.
+
+**A spreadsheet.**
 
 A new spreadsheet row creates a Certified Mail draft. The last step writes the approval link to that same row. Use a private sheet with these headers in row 1.
 
